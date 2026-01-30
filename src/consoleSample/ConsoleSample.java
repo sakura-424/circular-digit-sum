@@ -4,10 +4,8 @@ import java.util.Scanner;
 
 public class ConsoleSample {
 	public static void main(String[] args) {
-		Scanner scanner = new Scanner(System.in);
-		// 入力チェック
-		String inputStr = inputValidate(scanner);
-		scanner.close();
+		// 文字列の読み込み && 入力チェック
+		String inputStr = inputStr();
 		
 		int sum = 0; // 合計値
 		int count = 0; // 回数
@@ -28,23 +26,33 @@ public class ConsoleSample {
 		System.out.println("回数： " + count);
 	}
 	
-	// 入力チェックを行う
-	public static String inputValidate(Scanner scanner) {
+	// 入力読み込み
+	public static String inputStr() {
+		Scanner scanner = new Scanner(System.in);
 		String inputStr;
 		while (true) {
 			System.out.println("数値を入力してください：");
 			inputStr = scanner.nextLine(); // 行ごと取得
-			// 空文字チェック
-			if (inputStr.isEmpty()) {
-				System.out.println("0-9までの数値を入力してください。");
-				continue ;
+			if(validate(inputStr)) {
+				break;
 			}
-			// 数値以外の文字が含まれているかチェック("[0-9]+" → 0-9までの数字が1回以上続く)
-			if (inputStr.matches("[0-9]+") == false) {
-				System.out.println("数値のみを入力してください。");
-				continue ;
-			}
-			return inputStr ; // 入力チェックOKの文字列を返す
 		}
+		scanner.close();
+		return inputStr ; // 入力チェックOKの文字列を返す
+	}
+
+	// 入力チェック
+	public static boolean validate(String inputStr) {
+		// 空文字チェック
+		if (inputStr.isEmpty()) {
+			System.out.println("0-9までの数値を入力してください。");
+			return false;
+		}
+		// 数値以外の文字が含まれているかチェック("[0-9]+" → 0-9までの数字が1回以上続く)
+		if (inputStr.matches("[0-9]+") == false) {
+			System.out.println("数値のみを入力してください。");
+			return false;
+		}
+		return true;
 	}
 }
